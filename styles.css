@@ -1112,3 +1112,15 @@ section {
 
     display: block;
 }
+
+.google-reviews-container {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* Vyšší kartičky recenzí */
+.google-reviews-container [data-review-widget] {
+    min-height: 300px;
+}
