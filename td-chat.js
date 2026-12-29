@@ -27,7 +27,7 @@ return "Dobrý den,\n\nrád/a bych Vás oslovil/a s nezávaznou poptávkou fotog
 }
 d.querySelector("#td-generate").onclick=()=>{
 if(!val("td-name")||!val("td-email")||!val("td-service")){add("Doplňte prosím jméno, e-mail a typ focení.");return}
-if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(val("td-email"))){add("Zkontrolujte prosím zadanou e-mailovou adresu.");return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("td-email"))){add("Zkontrolujte prosím zadanou e-mailovou adresu.");return}
 preview.value=makeBody();wrap.hidden=false;msgs.scrollTop=msgs.scrollHeight;
 };
 d.querySelector("#td-mail").onclick=()=>{
