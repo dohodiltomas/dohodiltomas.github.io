@@ -1,0 +1,205 @@
+/* TD-PHOTO — LIQUID GLASS COOKIE CONSENT */
+
+.td-cookie,
+.td-cookie * {
+    box-sizing: border-box;
+}
+
+.td-cookie {
+    position: fixed;
+    z-index: 99999;
+    right: 24px;
+    bottom: 24px;
+    width: min(420px, calc(100vw - 32px));
+    padding: 25px;
+    color: #171717;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 25px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.17);
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    font-family: Inter, sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px) scale(.98);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
+}
+
+.td-cookie.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.td-cookie-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 12px;
+}
+
+.td-cookie-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    border-radius: 13px;
+    background: rgba(0, 0, 0, .06);
+    font-size: 19px;
+}
+
+.td-cookie h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.td-cookie p {
+    margin: 0 0 18px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.td-cookie a {
+    color: #111;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.td-cookie-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.td-cookie button {
+    min-height: 43px;
+    padding: 10px 13px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .65);
+    color: #171717;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.td-cookie button:hover {
+    transform: translateY(-1px);
+    background: #fff;
+}
+
+.td-cookie button.td-cookie-primary {
+    grid-column: 1 / -1;
+    color: #fff;
+    background: #171717;
+    border-color: #171717;
+}
+
+.td-cookie button.td-cookie-primary:hover {
+    background: #333;
+}
+
+.td-cookie-settings {
+    display: none;
+    margin-top: 17px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, .1);
+}
+
+.td-cookie-settings.is-open {
+    display: block;
+}
+
+.td-cookie-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .07);
+}
+
+.td-cookie-option strong {
+    display: block;
+    font-size: 13px;
+}
+
+.td-cookie-option small {
+    display: block;
+    margin-top: 3px;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.td-cookie-option input {
+    width: 19px;
+    height: 19px;
+    accent-color: #171717;
+    flex: 0 0 auto;
+}
+
+.td-cookie-option input:disabled {
+    opacity: .55;
+}
+
+.td-cookie-manage {
+    position: fixed;
+    z-index: 99998;
+    right: 20px;
+    bottom: 20px;
+    display: none;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 50%;
+    background: rgba(255,255,255,.78);
+    color: #171717;
+    box-shadow: 0 5px 25px rgba(0,0,0,.13);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.td-cookie-manage.is-visible {
+    display: grid;
+    place-items: center;
+}
+
+@media (max-width: 600px) {
+    .td-cookie {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100vw - 24px);
+        padding: 21px;
+        border-radius: 21px;
+    }
+
+    .td-cookie h2 {
+        font-size: 17px;
+    }
+
+    .td-cookie p {
+        font-size: 12px;
+    }
+
+    .td-cookie-manage {
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .td-cookie {
+        transition: none;
+    }
+}
